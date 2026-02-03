@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Jill ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        background: linear-gradient(135deg, #ff758c, #ff7eb3);
+        font-family: 'Georgia', serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: #fff;
+        overflow: hidden;
+    }
+
+    .container {
+        text-align: center;
+        max-width: 600px;
+        padding: 20px;
+    }
+
+    /* Envelope */
+    .envelope {
+        width: 200px;
+        height: 120px;
+        background: #fff;
+        margin: 0 auto;
+        position: relative;
+        cursor: pointer;
+        border-radius: 5px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+
+    .envelope::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 0;
+        height: 0;
+        border-left: 100px solid transparent;
+        border-right: 100px solid transparent;
+        border-bottom: 60px solid #f2f2f2;
+    }
+
+    .open-text {
+        margin-top: 15px;
+        font-size: 18px;
+    }
+
+    /* Letter */
+    .letter {
+        background: #fff;
+        color: #d6336c;
+        padding: 25px;
+        border-radius: 10px;
+        display: none;
+        animation: fadeIn 1s ease forwards;
+    }
+
+    .letter h2 {
+        margin-top: 0;
+    }
+
+    .btn {
+        margin-top: 20px;
+        padding: 12px 25px;
+        border: none;
+        border-radius: 25px;
+        font-size: 16px;
+        cursor: pointer;
+        background: #ff4d6d;
+        color: #fff;
+        transition: transform 0.2s, opacity 0.5s;
+    }
+
+    .btn:hover {
+        transform: scale(1.05);
+    }
+
+    /* Valentine Section */
+    .valentine {
+        display: none;
+        animation: fadeIn 1s ease forwards;
+    }
+
+    .options {
+        margin-top: 30px;
+        position: relative;
+        height: 120px;
+    }
+
+    #no {
+        background: #adb5bd;
+        position: absolute;
+    }
+
+    /* Final Message */
+    .final-message {
+        display: none;
+        margin-top: 30px;
+        font-size: 20px;
+        line-height: 1.6;
+        animation: fadeIn 1.5s ease forwards;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+</style>
+</head>
+
+<body>
+
+<!-- Background Music -->
+<audio id="bgMusic" loop>
+    <source src="something-about-you.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+
+    <!-- Envelope Section -->
+    <div id="envelopeSection">
+        <div class="envelope" onclick="openLetter()"></div>
+        <div class="open-text">Click to open 💌</div>
+    </div>
+
+    <!-- Letter -->
+    <div id="letter" class="letter">
+        <h2>TO JILL,</h2>
+        <p>
+            DEAR JILL,<br><br>
+            YOU'RE THE MOST BEAUTIFUL GIRL I'VE EVER SEEN AND WILL SEE.<br>
+            I LOVE YOU WITH ALL MY HEART.
+        </p>
+        <button class="btn" onclick="goToValentine()">Continue ❤️</button>
+    </div>
+
+    <!-- Valentine Question -->
+    <div id="valentine" class="valentine">
+        <h1>Will you be my Valentine? 💘</h1>
+        <div class="options">
+            <button id="yes" class="btn" onclick="yesClicked()">Yes</button>
+            <button id="no" class="btn">No</button>
+        </div>
+    </div>
+
+    <!-- Final Message -->
+    <div id="finalMessage" class="final-message">
+        I KNOW JILL THIS WILL NEVER BE A YES NEVER IN A MILLION YEARS,<br><br>
+        BUT THAT WON'T CHANGE HOW I FEEL FOR YOU.<br><br>
+        NOTHING WILL EVER MAKE ME STOP LOVING YOU ❤️
+    </div>
+
+</div>
+
+<script>
+    const music = document.getElementById("bgMusic");
+    const noBtn = document.getElementById("no");
+
+    function openLetter() {
+        document.getElementById("envelopeSection").style.display = "none";
+        document.getElementById("letter").style.display = "block";
+
+        // Start music after user interaction
+        music.volume = 0.5;
+        music.play();
+    }
+
+    function goToValentine() {
+        document.getElementById("letter").style.display = "none";
+        document.getElementById("valentine").style.display = "block";
+    }
+
+    noBtn.addEventListener("mouseover", () => {
+        const x = Math.random() * 300;
+        const y = Math.random() * 80;
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+    });
+
+    function yesClicked() {
+        const yesBtn = document.getElementById("yes");
+        yesBtn.style.opacity = "0";
+
+        setTimeout(() => {
+            document.getElementById("valentine").style.display = "none";
+            document.getElementById("finalMessage").style.display = "block";
+        }, 600);
+    }
+</script>
+
+</body>
+</html>
